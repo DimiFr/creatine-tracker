@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Creatine">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0A0D14">
+<title>Creatine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:        #0A0D14;
+    --bg-lift:   #0E131E;
+    --panel:     #121826;
+    --panel-2:   #161D2D;
+    --line:      #1F2839;
+    --line-soft: #19212F;
+
+    --ink:   #E9EDF6;
+    --dim:   #8993A8;
+    --faint: #4B5568;
+
+    --accent:  #CDD3E0;
+    --accent-2:#FFFFFF;
+    --glow:    rgba(255,255,255,0.20);
+    --ring:    rgba(255,255,255,0.62);
+    --ring-aq: rgba(85,211,194,0.62);
+    --halo:    0 0 0 5px rgba(255,255,255,0.09);
+    --halo-aq: 0 0 0 5px rgba(85,211,194,0.09);
+    --ease:    cubic-bezier(.2,.8,.3,1);
+    --aqua:    #55D3C2;
+    --amber:   #E4A64A;
+
+    --display: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+
+  body {
+    margin: 0;
+    padding: 26px 18px 100px;
+    background:
+      radial-gradient(900px 420px at 50% -140px, rgba(255,255,255,0.16), transparent 70%),
+      linear-gradient(180deg, var(--bg-lift) 0%, var(--bg) 46%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 480px; margin: 0 auto; }
+
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .62s cubic-bezier(.22,.7,.3,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}
+  .d4{animation-delay:.3s}.d5{animation-delay:.4s}.d6{animation-delay:.5s}.d7{animation-delay:.6s}
+
+  /* ---------- masthead ---------- */
+  .masthead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 10px; }
+  .mark { display: flex; align-items: center; gap: 9px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .crystal { width: 13px; height: 13px; display: block; }
+  .crystal path { fill: var(--accent); }
+  .mast-right { display: flex; align-items: center; gap: 12px; }
+  .datestamp { font-family: var(--mono); font-size: 11.5px; color: var(--dim); letter-spacing: 0.04em; text-transform: uppercase; }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--panel); color: var(--dim); font-size: 15px; cursor: pointer;
+    display: grid; place-items: center; flex: none;
+    transition: transform .2s var(--ease), outline-color .2s var(--ease), color .15s, border-color .15s;
+    outline: 1.5px solid transparent; outline-offset: 2px;
+  }
+  @media (hover:hover) { .icon-btn:hover { transform: scale(1.12); outline-color: var(--ring); color: var(--accent-2); } }
+
+  /* ---------- hero card ---------- */
+  .card { position: relative; background: linear-gradient(165deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 22px; overflow: hidden; }
+  .card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); }
+  .eyebrow { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); }
+  .eyebrow .tag { color: var(--accent-2); }
+
+  .today-line { display: flex; align-items: center; gap: 10px; margin: 12px 0 14px; }
+  .pip { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .pip.on  { background: var(--aqua); box-shadow: 0 0 0 4px rgba(85,211,194,.14); }
+  .pip.off { background: transparent; border: 1.5px solid var(--faint); }
+  .today-text { font-family: var(--display); font-size: 27px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .today-text .sub { display: block; font-family: var(--body); font-size: 13px; font-weight: 400; color: var(--dim); letter-spacing: 0; margin-top: 3px; }
+  .today-line.pending .today-text { color: var(--dim); }
+
+  .dose-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .dose-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(0,0,0,.22); border: 1px solid var(--line-soft); border-radius: 10px; font-size: 13px; }
+  .dr-time { font-family: var(--mono); color: var(--dim); min-width: 58px; }
+  .dr-amt { font-family: var(--display); font-weight: 500; flex: 1; }
+  .dr-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .dr-del { width: 22px; height: 22px; border-radius: 50%; border: none; background: transparent; color: var(--faint); font-size: 15px; cursor: pointer; display: grid; place-items: center; flex: none; }
+  .dr-del:hover { color: var(--amber); background: rgba(228,166,74,.1); }
+
+  .stepper { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 14px; padding: 6px; margin-bottom: 10px; }
+  .step { width: 44px; height: 44px; flex: none; border: none; border-radius: 10px; background: transparent; color: var(--dim); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .step:hover:not(:disabled) { background: rgba(255,255,255,.12); color: var(--accent-2); }
+  .step:disabled { opacity: .3; cursor: not-allowed; }
+  .readout { flex: 1; text-align: center; font-family: var(--display); font-size: 23px; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .readout .u { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-left: 3px; }
+
+  .log-btn { width: 100%; padding: 17px; border: none; border-radius: 14px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); color: #080B12; font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 10px 26px -12px var(--glow); }
+  .log-btn:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 14px 32px -12px var(--glow), var(--halo); }
+  .log-btn:active:not(:disabled) { transform: scale(.99); }
+  .log-btn:disabled { background: var(--line); color: var(--faint); box-shadow: none; cursor: not-allowed; }
+  .log-btn.secondary { background: transparent; color: var(--dim); border: 1px solid var(--line); box-shadow: none; font-weight: 500; }
+  .log-btn.secondary:hover:not(:disabled) { color: var(--accent-2); border-color: rgba(255,255,255,.45); filter: none; }
+
+  /* ---------- streak ---------- */
+  .streak { margin-top: 30px; }
+  .streak-head { display: flex; align-items: flex-end; gap: 11px; }
+  .streak-num { font-family: var(--display); font-weight: 700; font-size: 62px; line-height: .88; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; background: linear-gradient(170deg, #FFFFFF 20%, var(--accent) 130%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .streak-word { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); padding-bottom: 5px; }
+  .streak-note { margin-top: 9px; font-size: 13.5px; color: var(--dim); }
+  .streak-note.warn { color: var(--amber); }
+
+  .axis { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+
+  /* ---------- month view ---------- */
+  .month-view-inner { margin-top: 18px; }
+  .month-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .month-label { font-family: var(--display); font-size: 14.5px; font-weight: 500; }
+  .icon-btn.small { width: 27px; height: 27px; font-size: 13px; }
+  .icon-btn:disabled { opacity: .3; cursor: not-allowed; }
+
+  .month-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 6px; }
+  .month-dow span { text-align: center; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+  .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .mo-cell {
+    aspect-ratio: 1; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    background: var(--line-soft); font-family: var(--mono); font-size: 10.5px; color: var(--faint);
+    cursor: pointer; position: relative;
+  }
+  .mo-cell.blank { background: transparent; cursor: default; }
+  .mo-cell.on { background: linear-gradient(160deg, var(--accent-2), var(--accent)); color: #0A0D14; font-weight: 700; }
+  .mo-cell.pending { background: transparent; border: 1.5px dashed rgba(255,255,255,.55); color: var(--dim); }
+  .mo-cell.future { opacity: .28; cursor: default; }
+
+  /* ---------- hover: grow + outline ---------- */
+  .card, .stat, .step, .log-btn, .hm-cell, .mo-cell, #chartHost, .icon-btn, .tub-card {
+    outline: 1.5px solid transparent; outline-offset: 3px;
+    transition: transform .2s var(--ease), outline-color .2s var(--ease), box-shadow .2s var(--ease), background .14s, color .14s, filter .15s;
+  }
+  #chartHost { border-radius: 14px; }
+  @media (hover: hover) {
+    .card:hover, .tub-card:hover { transform: scale(1.008); outline-color: var(--ring); box-shadow: var(--halo); }
+    .stat:hover { transform: scale(1.035); outline-color: var(--ring); box-shadow: var(--halo); }
+    .step:hover:not(:disabled) { transform: scale(1.1); outline-color: var(--ring); }
+    .log-btn:hover:not(:disabled) { transform: scale(1.02); }
+    .hm-cell:hover { transform: scale(1.35); outline-color: var(--ring); z-index: 2; }
+    .mo-cell:not(.blank):not(.future):hover { transform: scale(1.14); outline-color: var(--ring); z-index: 2; }
+    .icon-btn:disabled:hover { transform: none; outline-color: transparent; }
+    #chartHost:hover { transform: scale(1.012); outline-color: var(--ring-aq); box-shadow: var(--halo-aq); }
+  }
+
+  /* ---------- section heads ---------- */
+  .sec-head { display: flex; align-items: center; gap: 12px; margin: 40px 0 16px; }
+  .sec-head h2 { margin: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line-soft); }
+
+  /* ---------- saturation ---------- */
+  .sat-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .sat-label { font-size: 13.5px; color: var(--dim); max-width: 62%; }
+  .sat-val { font-family: var(--display); font-weight: 700; font-size: 34px; letter-spacing: -0.03em; line-height: 1; color: var(--aqua); font-variant-numeric: tabular-nums; }
+  .sat-val .pct { font-size: 16px; font-family: var(--mono); font-weight: 400; margin-left: 1px; }
+  .chart { margin-top: 14px; width: 100%; display: block; touch-action: none; cursor: ew-resize; }
+  .chart .grid-line { stroke: var(--line-soft); stroke-width: 1; }
+  .chart .base-line { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 3 4; }
+  .chart .curve { fill: none; stroke: var(--aqua); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  .chart .tip { fill: var(--aqua); }
+  .chart .tip-halo { fill: rgba(85,211,194,.22); }
+  .chart .scrub-x { stroke: rgba(233,237,246,.28); stroke-width: 1; stroke-dasharray: 2 3; }
+  .chart text { font-family: var(--mono); font-size: 11px; fill: var(--faint); }
+
+  /* ---------- stat grid ---------- */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 15px 13px; }
+  .stat .v { font-family: var(--display); font-weight: 700; font-size: 27px; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat .v .s { font-size: 14px; font-family: var(--mono); font-weight: 400; color: var(--dim); margin-left: 2px; }
+  .stat .k { margin-top: 8px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+
+  /* ---------- heatmap ---------- */
+  .heatmap { display: grid; grid-template-columns: repeat(18, 1fr); gap: 4px; }
+  .hm-cell {
+    aspect-ratio: 1; border-radius: 3px; background: var(--line-soft);
+    position: relative; cursor: default;
+    animation: hmIn .4s var(--ease) backwards;
+  }
+  .hm-cell.no-anim { animation: none; }
+  @keyframes hmIn { from { opacity: 0; transform: scale(.5); } }
+  .hm-cell.pending { background: transparent; border: 1.5px dashed rgba(255,255,255,.3); }
+  .heatmap-note { margin-top: 12px; font-size: 13.5px; color: var(--dim); }
+  .heatmap-legend { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+  .heatmap-legend .sw { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .heatmap-legend .lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+
+  /* ---------- tub ---------- */
+  .tub-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .tub-row { display: flex; align-items: center; gap: 18px; }
+  .tub-ring-svg { width: 92px; height: 92px; flex: none; }
+  .ring-track { fill: none; stroke: var(--line-soft); stroke-width: 10; }
+  .ring-fill { fill: none; stroke: var(--aqua); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .8s var(--ease); }
+  .ring-pct { font-family: var(--display); font-weight: 700; font-size: 19px; fill: var(--ink); }
+  .ring-sub { font-family: var(--mono); font-size: 8.5px; fill: var(--faint); text-transform: uppercase; letter-spacing: .1em; }
+  .tub-figures { display: flex; gap: 22px; flex: 1; }
+  .tub-fig .v { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+  .tub-fig .v .s { font-size: 12px; font-family: var(--mono); font-weight: 400; color: var(--dim); }
+  .tub-fig .k { margin-top: 5px; font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+  /* ---------- banners / toasts ---------- */
+  .banner { margin-top: 16px; padding: 13px 15px; border-radius: 12px; background: rgba(228,166,74,.09); border: 1px solid rgba(228,166,74,.3); color: #F0C182; font-size: 13px; display: none; }
+  .banner.show { display: block; }
+  .banner button { background: none; border: none; padding: 0; margin-left: 8px; color: var(--amber); text-decoration: underline; cursor: pointer; font: inherit; }
+
+  .milestone { margin-bottom: 16px; padding: 16px 16px; border-radius: 14px; background: linear-gradient(120deg, rgba(255,255,255,.16), rgba(85,211,194,.12)); border: 1px solid rgba(255,255,255,.35); display: none; align-items: center; justify-content: space-between; gap: 12px; position: relative; overflow: hidden; }
+  .milestone.show { display: flex; }
+  .milestone-text { font-family: var(--display); font-size: 14.5px; font-weight: 500; line-height: 1.35; }
+  .mini-btn { flex: none; background: transparent; border: 1px solid var(--line); color: var(--dim); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; font-family: var(--body); }
+  .mini-btn:hover { color: var(--ink); border-color: var(--ring); }
+  .confetti { position: absolute; top: -6px; width: 5px; height: 5px; border-radius: 1px; background: var(--aqua); animation: confetti 1.8s ease-in forwards; }
+  @keyframes confetti { to { transform: translateY(70px) rotate(200deg); opacity: 0; } }
+
+  .undo-toast { position: fixed; left: 18px; right: 18px; bottom: 18px; max-width: 444px; margin: 0 auto; background: #1A2233; border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.6); transform: translateY(120%); opacity: 0; transition: transform .3s var(--ease), opacity .3s var(--ease); z-index: 40; }
+  .undo-toast.show { transform: translateY(0); opacity: 1; }
+  .undo-toast button { background: none; border: none; color: var(--accent-2); font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: var(--body); }
+
+  .empty { font-size: 13.5px; color: var(--faint); }
+
+  /* ---------- settings sheet ---------- */
+  .sheet-backdrop { position: fixed; inset: 0; background: rgba(4,6,10,.6); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+  .sheet-backdrop.show { display: flex; }
+  .sheet { width: 100%; max-width: 480px; background: var(--panel-2); border: 1px solid var(--line); border-bottom: none; border-radius: 20px 20px 0 0; padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); max-height: 82vh; overflow-y: auto; transform: translateY(100%); transition: transform .32s var(--ease); }
+  .sheet-backdrop.show .sheet { transform: translateY(0); }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .sheet-head h3 { margin: 0; font-family: var(--display); font-size: 17px; font-weight: 500; }
+  .sheet-row { margin-bottom: 20px; }
+  .sheet-row .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px; }
+  .segmented { display: flex; background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
+  .seg-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; background: transparent; color: var(--dim); font-family: var(--body); font-size: 13.5px; font-weight: 500; cursor: pointer; }
+  .seg-btn.active { background: var(--accent); color: #080B12; }
+  .field { display: flex; align-items: center; gap: 10px; }
+  .field input[type="number"] { flex: 1; background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; color: var(--ink); font-family: var(--mono); font-size: 14px; }
+  .field input[type="number"]:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+  .sheet-btn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.08); color: var(--accent-2); font-size: 13px; cursor: pointer; font-family: var(--body); white-space: nowrap; }
+  .sheet-btn:hover { border-color: var(--ring); }
+  .sheet-note { margin-top: 8px; font-size: 12.5px; color: var(--dim); }
+  .sheet-msg { min-height: 16px; font-size: 12.5px; color: var(--aqua); margin-top: 4px; }
+  .full-btn { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.2); color: var(--ink); font-size: 13.5px; cursor: pointer; font-family: var(--body); }
+  .full-btn:hover { border-color: var(--ring); color: var(--accent-2); }
+  .export-output { display: none; width: 100%; height: 130px; margin-top: 10px; background: rgba(0,0,0,.32); border: 1px solid var(--line); border-radius: 10px; padding: 10px; color: var(--dim); font-family: var(--mono); font-size: 11px; line-height: 1.4; resize: vertical; }
+
+  /* ---------- day modal ---------- */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(4,6,10,.6); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; }
+  .modal-backdrop.show { display: flex; }
+  .day-modal { width: 100%; max-width: 400px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-head h3 { margin: 0; font-family: var(--display); font-size: 17px; font-weight: 500; }
+  .modal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; max-height: 180px; overflow-y: auto; }
+  .modal-add { border-top: 1px solid var(--line-soft); padding-top: 14px; }
+  .modal-add .label { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+  .modal-time-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .modal-time-row input[type="time"] { flex: 1; background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; color: var(--ink); font-family: var(--mono); font-size: 14px; }
+
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+
+  @media (max-width: 380px) {
+    .streak-num { font-size: 54px; }
+    .today-text { font-size: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rise { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead rise d1">
+    <div class="mark">
+      <svg class="crystal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 24 8.5 19.5 24h-15L0 8.5Z"/></svg>
+      Creatine
+    </div>
+    <div class="mast-right">
+      <div class="datestamp" id="datestamp">—</div>
+      <button class="icon-btn" id="gearBtn" aria-label="Open settings">⚙</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="alert"></div>
+  <div id="milestone" class="milestone" role="status"></div>
+
+  <section class="card rise d2">
+    <div class="eyebrow" id="todayEyebrow">Today</div>
+    <div class="today-line pending" id="todayLine">
+      <span class="pip off" id="pip"></span>
+      <div class="today-text" id="todayText">Loading…</div>
+    </div>
+
+    <div class="dose-list" id="doseList"></div>
+
+    <div class="stepper">
+      <button class="step" id="minus" aria-label="Decrease dose by 0.5 grams">−</button>
+      <div class="readout" id="readout" aria-live="polite">5.0<span class="u">g</span></div>
+      <button class="step" id="plus" aria-label="Increase dose by 0.5 grams">+</button>
+    </div>
+
+    <button class="log-btn" id="logBtn" disabled>Loading…</button>
+  </section>
+
+  <section class="streak rise d3">
+    <div class="streak-head">
+      <div class="streak-num" id="streakNum">0</div>
+      <div class="streak-word">day streak</div>
+    </div>
+    <div class="streak-note" id="streakNote"></div>
+
+    <div class="month-view-inner">
+      <div class="month-head">
+        <button class="icon-btn small" id="monthPrevBtn" aria-label="Previous month">‹</button>
+        <div class="month-label" id="monthLabel">—</div>
+        <button class="icon-btn small" id="monthNextBtn" aria-label="Next month">›</button>
+      </div>
+      <div class="month-dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
+  </section>
+
+  <section class="rise d4">
+    <div class="sec-head"><h2>Saturation</h2><div class="rule"></div></div>
+    <div class="sat-top">
+      <div class="sat-label" id="satLabel">—</div>
+      <div class="sat-val" id="satVal">—<span class="pct">%</span></div>
+    </div>
+    <div id="chartHost"></div>
+    <div class="axis"><span>90 days ago</span><span>Today · drag to scrub</span></div>
+  </section>
+
+  <section class="rise d5">
+    <div class="sec-head"><h2>Numbers</h2><div class="rule"></div></div>
+    <div class="grid">
+      <div class="stat"><div class="v" id="statConsistency">—</div><div class="k">Consistency · 30d</div></div>
+      <div class="stat"><div class="v" id="statBest">—</div><div class="k">Longest streak</div></div>
+      <div class="stat"><div class="v" id="statAvg">—</div><div class="k">Average dose</div></div>
+      <div class="stat"><div class="v" id="statTotal">—</div><div class="k">Days logged</div></div>
+    </div>
+  </section>
+
+  <section class="rise d6">
+    <div class="sec-head"><h2>Activity · 90 days</h2><div class="rule"></div></div>
+    <div class="heatmap" id="heatmap"></div>
+    <div class="heatmap-legend">
+      <span class="lbl">Less</span>
+      <span class="sw" style="background:#171E2B;"></span>
+      <span class="sw" style="background:#39435C;"></span>
+      <span class="sw" style="background:#5B6786;"></span>
+      <span class="sw" style="background:#8D97B4;"></span>
+      <span class="sw" style="background:#C7CEE0;"></span>
+      <span class="sw" style="background:#FFFFFF;"></span>
+      <span class="lbl">More</span>
+    </div>
+    <div class="heatmap-note" id="heatmapNote"></div>
+  </section>
+
+  <section class="rise d7">
+    <div class="sec-head"><h2>Tub</h2><div class="rule"></div></div>
+    <div class="tub-card" id="tubBody"></div>
+  </section>
+
+</div>
+
+<div class="undo-toast" id="undoToast"></div>
+
+<div class="sheet-backdrop" id="sheetBackdrop">
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <h3>Settings</h3>
+      <button class="icon-btn" id="closeSheetBtn" aria-label="Close settings">×</button>
+    </div>
+
+    <div class="sheet-row">
+      <div class="label">Protocol</div>
+      <div class="segmented" role="tablist">
+        <button class="seg-btn" data-mode="loading" role="tab">Loading</button>
+        <button class="seg-btn" data-mode="maintenance" role="tab">Maintenance</button>
+      </div>
+      <div class="sheet-note">Loading shows a 20g daily target on the home screen; maintenance is the everyday 3–5g dose.</div>
+    </div>
+
+    <div class="sheet-row">
+      <div class="label">Tub size</div>
+      <div class="field">
+        <input type="number" id="tubSizeInput" min="0" step="10" placeholder="e.g. 300" aria-label="Tub size in grams">
+        <span style="color:var(--dim); font-family:var(--mono); font-size:13px;">g</span>
+        <button class="sheet-btn" id="tubStartBtn">Started new tub today</button>
+      </div>
+      <div class="sheet-note">Used to estimate how much is left and when to reorder.</div>
+    </div>
+
+    <div class="sheet-row">
+      <div class="label">Your data</div>
+      <button class="full-btn" id="exportBtn">Export as JSON</button>
+      <div class="sheet-msg" id="sheetMsg"></div>
+      <textarea id="exportOutput" class="export-output" readonly aria-label="Exported data, select and copy manually"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="day-modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Day</h3>
+      <button class="icon-btn" id="modalCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div class="modal-list" id="modalList"></div>
+    <div class="modal-add">
+      <div class="label">Add a dose</div>
+      <div class="modal-time-row">
+        <input type="time" id="modalTime" aria-label="Time of dose">
+        <div class="stepper" style="flex:1; margin-bottom:0;">
+          <button class="step" id="modalMinus" aria-label="Decrease dose" style="width:36px;height:36px;font-size:18px;">−</button>
+          <div class="readout" id="modalReadout" style="font-size:16px;">5.0<span class="u">g</span></div>
+          <button class="step" id="modalPlus" aria-label="Increase dose" style="width:36px;height:36px;font-size:18px;">+</button>
+        </div>
+      </div>
+      <button class="full-btn" id="modalAddBtn">Add dose</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Standalone-mode storage shim: this app was built to run inside Claude,
+  // where window.storage is provided natively. Opened as a plain saved file
+  // (e.g. added to the iPhone Home Screen), that API doesn't exist, so this
+  // fills it in with an equivalent backed by localStorage, keeping the rest
+  // of the app's code completely unchanged.
+  if (!window.storage) {
+    window.storage = {
+      get: function (key) {
+        try {
+          var v = localStorage.getItem(key);
+          return Promise.resolve(v === null ? null : { value: v });
+        } catch (e) { return Promise.reject(e); }
+      },
+      set: function (key, value) {
+        try { localStorage.setItem(key, value); return Promise.resolve(true); }
+        catch (e) { return Promise.reject(e); }
+      },
+      delete: function (key) {
+        try { localStorage.removeItem(key); return Promise.resolve(true); }
+        catch (e) { return Promise.reject(e); }
+      },
+      list: function (prefix) {
+        try {
+          var keys = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf(prefix) === 0) keys.push(k);
+          }
+          return Promise.resolve({ keys: keys });
+        } catch (e) { return Promise.reject(e); }
+      }
+    };
+  }
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var PREFIX = 'creatine:';
+  var CONFIG_KEY = 'creatine:config';
+  var SHARED = false;
+  var DEFAULT_DOSE = 5.0, STEP = 0.5, MIN = 0.5, MAX = 20.0;
+  var CHART_DAYS = 90, VALUE_WINDOW_DAYS = 90;
+  var TUB_FETCH_CAP_DAYS = 200; // how far back loadAll fetches tub-span values;
+                                  // tubStats must cap its own loop the same way
+  var LOAD_TARGET = 20;
+  var CAP_FACTOR = 3;
+
+  // Saturation model: muscle stores sit near 60% on diet alone, climb toward
+  // 100% over roughly four weeks of daily dosing, and wash back out over about
+  // six weeks off. A day's factor scales with total grams logged that day.
+  var BASE = 60, UP = 0.10, DOWN = 0.05;
+
+  var MILESTONES = [7, 28, 50, 100, 200, 365];
+  var MILESTONE_COPY = {
+    7: 'One week in — the habit is forming.',
+    28: '28 days: a full saturation cycle done.',
+    50: '50 days.',
+    100: '100 days. This is just how you do things now.',
+    200: '200 days.',
+    365: 'One year, one day at a time.'
+  };
+
+  var reduceMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceMotion = !!(reduceMotionQuery && reduceMotionQuery.matches);
+  if (reduceMotionQuery) {
+    var onMotionPrefChange = function (e) { reduceMotion = e.matches; };
+    if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', onMotionPrefChange);
+    else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(onMotionPrefChange); // older Safari
+  }
+
+  // ---- dates -------------------------------------------------------------
+  function keyOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function today0() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function shift(d, n) { var c = new Date(d.getTime()); c.setDate(c.getDate() + n); return c; }
+  function fmtDay(d) { return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); }
+  function fmtTime(ts) { return new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); }
+  function g(n) { return Number(n).toFixed(1); }
+  function nowHHMM() { var d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+
+  // ---- state -------------------------------------------------------------
+  var logged = new Set();     // every logged date, from key names alone
+  var values = {};            // date -> { doses: [{amount, timestamp, backfilled}] }
+  var config = { mode: 'maintenance', tubSize_g: null, tubStartKey: null, lastMilestoneShown: 0 };
+  var dose = DEFAULT_DOSE;
+  var modalDose = DEFAULT_DOSE;
+  var storageLive = true;
+  var modalState = { dateKey: null };
+  var undoTimer = null;
+  var milestoneTimer = null;
+  var viewMonth = null; // Date, first-of-month; initialized on first render
+  var hasAnimatedIn = false; // gates the chart draw-in and heatmap stagger so
+                              // they play once on load, not on every mutation
+  var streakDisplayed = null; // last streak value actually shown, so the
+                               // count-up only plays when the number changes
+
+  var el = {};
+  ['datestamp', 'banner', 'milestone', 'todayEyebrow', 'todayLine', 'pip', 'todayText', 'doseList',
+   'minus', 'plus', 'readout', 'logBtn', 'streakNum', 'streakNote',
+   'satLabel', 'satVal', 'chartHost', 'statConsistency', 'statBest', 'statAvg', 'statTotal',
+   'heatmap', 'heatmapNote', 'tubBody', 'undoToast',
+   'monthPrevBtn', 'monthNextBtn', 'monthLabel', 'monthGrid',
+   'gearBtn', 'sheetBackdrop', 'closeSheetBtn', 'tubSizeInput', 'tubStartBtn', 'exportBtn', 'sheetMsg',
+   'modalBackdrop', 'modalTitle', 'modalList', 'modalTime', 'modalMinus', 'modalPlus', 'modalReadout', 'modalAddBtn', 'modalCloseBtn',
+   'exportOutput'
+  ].forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function showError(msg, retry) {
+    el.banner.textContent = msg;
+    if (retry) {
+      var b = document.createElement('button');
+      b.textContent = 'Try again';
+      b.addEventListener('click', function () { hideError(); retry(); });
+      el.banner.appendChild(b);
+    }
+    el.banner.classList.add('show');
+  }
+  function hideError() { el.banner.textContent = ''; el.banner.classList.remove('show'); }
+
+  function haveStorage() {
+    return typeof window !== 'undefined' && window.storage && typeof window.storage.get === 'function';
+  }
+
+  // ---- config --------------------------------------------------------------
+  function loadConfig() {
+    if (!haveStorage()) return Promise.resolve();
+    return window.storage.get(CONFIG_KEY, SHARED)
+      .then(function (r) {
+        if (r && r.value) {
+          try {
+            var parsed = JSON.parse(r.value);
+            config = {
+              mode: parsed.mode === 'loading' ? 'loading' : 'maintenance',
+              tubSize_g: typeof parsed.tubSize_g === 'number' ? parsed.tubSize_g : null,
+              tubStartKey: typeof parsed.tubStartKey === 'string' ? parsed.tubStartKey : null,
+              lastMilestoneShown: typeof parsed.lastMilestoneShown === 'number' ? parsed.lastMilestoneShown : 0
+            };
+          } catch (e) { console.error('Unreadable settings', e); }
+        }
+      })
+      .catch(function (e) { console.error('Could not load settings', e); });
+  }
+  function saveConfig() {
+    if (!haveStorage()) return Promise.resolve(false);
+    return window.storage.set(CONFIG_KEY, JSON.stringify(config), SHARED)
+      .then(function (r) { return !!r; })
+      .catch(function (e) { console.error('Could not save settings', e); showError('Could not save your settings.'); return false; });
+  }
+
+  // ---- load entries --------------------------------------------------------
+  // Key names alone say which days were logged, so one list() call covers the
+  // streak and every chart no matter how far back it runs. Full values are
+  // fetched for the 90-day window the heatmap and saturation chart use, plus,
+  // if a tub is configured, the span since the tub started (so tub math has
+  // real numbers to work with). Anything opened outside that window (older
+  // history via the month view) is fetched on demand in openDayModal.
+  // A small concurrency-limited map: runs at most `limit` promises at once
+  // instead of firing them all in parallel. Used for the per-day storage
+  // fetches in loadAll and exportData, where an unbounded Promise.all could
+  // mean hundreds of simultaneous calls against a rate-limited API.
+  function mapLimit(items, limit, fn) {
+    return new Promise(function (resolve) {
+      var idx = 0, active = 0, doneCount = 0;
+      var results = new Array(items.length);
+      if (!items.length) { resolve(results); return; }
+      function next() {
+        while (active < limit && idx < items.length) {
+          (function (i) {
+            active++;
+            Promise.resolve(fn(items[i], i)).then(function (r) {
+              results[i] = r;
+              active--;
+              doneCount++;
+              if (doneCount === items.length) resolve(results);
+              else next();
+            });
+          })(idx);
+          idx++;
+        }
+      }
+      next();
+    });
+  }
+
+  var loadSeq = 0; // bumped on every loadAll() call; lets a stale in-flight
+                    // load detect it's been superseded and avoid clobbering
+                    // newer state or triggering a render from old data.
+
+  function loadAll() {
+    var mySeq = ++loadSeq;
+    if (!haveStorage()) {
+      storageLive = false;
+      showError('Storage is unavailable here, so nothing will be saved. Open this in Claude to keep your log.');
+      render(null);
+      return Promise.resolve();
+    }
+
+    return window.storage.list(PREFIX, SHARED)
+      .then(function (res) {
+        if (mySeq !== loadSeq) return; // a newer loadAll() has already started
+        var keys = (res && res.keys) || [];
+        logged = new Set();
+        values = {};
+        keys.forEach(function (k) {
+          var name = typeof k === 'string' ? k : (k && k.key);
+          if (!name || name.indexOf(PREFIX) !== 0) return;
+          var date = name.slice(PREFIX.length);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(date)) logged.add(date);
+        });
+
+        var t = today0();
+        var wanted = new Set();
+        for (var i = 0; i < VALUE_WINDOW_DAYS; i++) {
+          var d = keyOf(shift(t, -i));
+          if (logged.has(d)) wanted.add(d);
+        }
+        if (config.tubStartKey) {
+          var start = new Date(config.tubStartKey + 'T00:00:00');
+          var span = Math.round((t - start) / 86400000);
+          span = Math.max(0, Math.min(span, TUB_FETCH_CAP_DAYS));
+          for (var j = 0; j <= span; j++) {
+            var dk = keyOf(shift(start, j));
+            if (logged.has(dk)) wanted.add(dk);
+          }
+        }
+
+        return mapLimit(Array.from(wanted), 8, function (date) {
+          return window.storage.get(PREFIX + date, SHARED)
+            .then(function (r) {
+              if (!r || !r.value) return;
+              try {
+                var rec = JSON.parse(r.value);
+                if (!rec.doses) rec = { doses: [{ amount: rec.dose || DEFAULT_DOSE, timestamp: rec.timestamp || Date.now(), backfilled: false }] };
+                values[date] = rec;
+              } catch (e) { console.error('Unreadable entry for ' + date, e); }
+            })
+            .catch(function (e) { console.error('Could not read ' + date, e); });
+        });
+      })
+      .then(function () {
+        if (mySeq !== loadSeq) return; // superseded — don't render stale state
+        hideError(); render(null);
+      })
+      .catch(function (e) {
+        if (mySeq !== loadSeq) return;
+        console.error('Could not load log', e);
+        storageLive = false;
+        showError('Could not load your log.', function () { storageLive = true; loadAll(); });
+        render(null);
+      });
+  }
+
+  function totalForDay(dateKey) {
+    var rec = values[dateKey];
+    if (!rec || !rec.doses) return logged.has(dateKey) ? DEFAULT_DOSE : 0;
+    return rec.doses.reduce(function (s, d) { return s + d.amount; }, 0);
+  }
+
+  // ---- mutation ------------------------------------------------------------
+  function afterMutation(justLoggedKey) {
+    render(justLoggedKey || null);
+    if (modalState.dateKey) renderModal();
+  }
+
+  function genDoseId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+
+  function addDose(dateKey, amount, timestampMs) {
+    if (!haveStorage()) { showError('Storage is unavailable here, so that dose was not saved.'); return Promise.resolve(false); }
+    var isBackfill = dateKey !== keyOf(today0());
+    var existing = (values[dateKey] && values[dateKey].doses) || [];
+    var entry = { id: genDoseId(), amount: amount, timestamp: timestampMs, backfilled: isBackfill };
+    var newRec = { doses: existing.concat([entry]) };
+
+    return window.storage.set(PREFIX + dateKey, JSON.stringify(newRec), SHARED)
+      .then(function (r) {
+        if (!r) throw new Error('set() returned no result');
+        values[dateKey] = newRec;
+        logged.add(dateKey);
+        hideError();
+        showUndoToast(dateKey, entry);
+        afterMutation(dateKey);
+        maybeCelebrate(dateKey);
+        return true;
+      })
+      .catch(function (e) {
+        console.error('Could not save dose', e);
+        showError('Could not save that dose. Nothing was recorded.', function () { addDose(dateKey, amount, timestampMs); });
+        return false;
+      });
+  }
+
+  function removeDose(dateKey, doseId) {
+    var rec = values[dateKey];
+    if (!rec) return Promise.resolve(false);
+    if (!haveStorage()) { showError('Storage is unavailable here.'); return Promise.resolve(false); }
+    var remaining = rec.doses.filter(function (d) { return (d.id || d.timestamp) !== doseId; });
+
+    if (remaining.length === 0) {
+      return window.storage.delete(PREFIX + dateKey, SHARED)
+        .then(function () { delete values[dateKey]; logged.delete(dateKey); hideError(); afterMutation(null); return true; })
+        .catch(function (e) { console.error('Could not remove entry', e); showError('Could not remove that entry.'); return false; });
+    }
+    var newRec = { doses: remaining };
+    return window.storage.set(PREFIX + dateKey, JSON.stringify(newRec), SHARED)
+      .then(function (r) { if (!r) throw new Error('set failed'); values[dateKey] = newRec; hideError(); afterMutation(null); return true; })
+      .catch(function (e) { console.error('Could not update entry', e); showError('Could not remove that entry.'); return false; });
+  }
+
+  function doseRow(dateKey, entry) {
+    var row = document.createElement('div');
+    row.className = 'dose-row';
+    var time = document.createElement('span'); time.className = 'dr-time'; time.textContent = fmtTime(entry.timestamp);
+    var amt = document.createElement('span'); amt.className = 'dr-amt'; amt.textContent = g(entry.amount) + ' g';
+    var tag = document.createElement('span'); tag.className = 'dr-tag'; tag.textContent = entry.backfilled ? 'manual' : '';
+    var del = document.createElement('button'); del.className = 'dr-del'; del.setAttribute('aria-label', 'Remove this dose'); del.textContent = '×';
+    del.addEventListener('click', function () { removeDose(dateKey, entry.id || entry.timestamp); });
+    row.appendChild(time); row.appendChild(amt); row.appendChild(tag); row.appendChild(del);
+    return row;
+  }
+
+  // ---- undo ------------------------------------------------------------
+  function showUndoToast(dateKey, entry) {
+    clearTimeout(undoTimer);
+    var isToday = dateKey === keyOf(today0());
+    el.undoToast.innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = 'Logged ' + g(entry.amount) + 'g' + (isToday ? ' for today' : ' for ' + fmtDay(new Date(dateKey + 'T00:00:00')));
+    var btn = document.createElement('button');
+    btn.textContent = 'Undo';
+    btn.addEventListener('click', function () {
+      clearTimeout(undoTimer);
+      el.undoToast.classList.remove('show');
+      removeDose(dateKey, entry.id || entry.timestamp);
+    });
+    el.undoToast.appendChild(span);
+    el.undoToast.appendChild(btn);
+    el.undoToast.classList.add('show');
+    undoTimer = setTimeout(function () { el.undoToast.classList.remove('show'); }, 10000);
+  }
+
+  // ---- milestones ------------------------------------------------------
+  function maybeCelebrate(justLoggedKey) {
+    if (justLoggedKey !== keyOf(today0())) return; // only real-time logs celebrate, not backfills
+    var streak = currentStreak();
+    if (MILESTONES.indexOf(streak) !== -1 && (config.lastMilestoneShown || 0) < streak) {
+      config.lastMilestoneShown = streak;
+      saveConfig();
+      renderMilestone(streak);
+    }
+  }
+  function renderMilestone(streak) {
+    clearTimeout(milestoneTimer);
+    el.milestone.innerHTML = '';
+    var text = document.createElement('div');
+    text.className = 'milestone-text';
+    text.textContent = streak + ' days — ' + MILESTONE_COPY[streak];
+    var close = document.createElement('button');
+    close.className = 'mini-btn';
+    close.textContent = 'Dismiss';
+    close.addEventListener('click', function () { clearTimeout(milestoneTimer); el.milestone.classList.remove('show'); });
+    el.milestone.appendChild(text);
+    el.milestone.appendChild(close);
+    if (!reduceMotion) {
+      for (var i = 0; i < 8; i++) {
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = (8 + Math.random() * 84) + '%';
+        c.style.animationDelay = (Math.random() * 0.4) + 's';
+        c.style.background = i % 2 ? 'var(--aqua)' : 'var(--accent-2)';
+        el.milestone.appendChild(c);
+      }
+    }
+    el.milestone.classList.add('show');
+    milestoneTimer = setTimeout(function () { el.milestone.classList.remove('show'); }, 9000);
+  }
+
+  // ---- streak ------------------------------------------------------------
+  // Walk back one day at a time and stop at the first day with no entry, so a
+  // missed day ends the run and everything before it is discarded — the streak
+  // resets to 0 rather than skipping the gap. Today is the sole exception: an
+  // unlogged today is "not yet", not "missed", so the walk starts at yesterday.
+  function currentStreak() {
+    var t = today0();
+    var cur = logged.has(keyOf(t)) ? t : shift(t, -1);
+    var n = 0;
+    while (logged.has(keyOf(cur))) { n++; cur = shift(cur, -1); }
+    return n;
+  }
+  function longestStreak() {
+    var dates = Array.from(logged).sort();
+    var best = 0, run = 0, prev = null;
+    dates.forEach(function (ds) {
+      var d = new Date(ds + 'T00:00:00');
+      if (prev && Math.round((d - prev) / 86400000) === 1) run++; else run = 1;
+      if (run > best) best = run;
+      prev = d;
+    });
+    return best;
+  }
+
+  // ---- saturation --------------------------------------------------------
+  function saturationSeries() {
+    var t = today0();
+    var earliest = null;
+    logged.forEach(function (ds) { if (!earliest || ds < earliest) earliest = ds; });
+
+    var startBack = CHART_DAYS - 1;
+    var s = BASE;
+
+    if (earliest) {
+      var first = new Date(earliest + 'T00:00:00');
+      var daysBack = Math.round((t - first) / 86400000);
+      var warm = Math.min(daysBack, 400);
+      for (var w = warm; w > startBack; w--) s = advance(s, keyOf(shift(t, -w)));
+    }
+
+    var series = [], dates = [];
+    for (var i = startBack; i >= 0; i--) {
+      var dk = keyOf(shift(t, -i));
+      s = advance(s, dk);
+      series.push(s);
+      dates.push(dk);
+    }
+    return { series: series, dates: dates };
+  }
+
+  function advance(s, dateKey) {
+    if (logged.has(dateKey)) {
+      var grams = totalForDay(dateKey);
+      var factor = Math.min(grams / DEFAULT_DOSE, CAP_FACTOR);
+      return s + (100 - s) * UP * factor;
+    }
+    return s - (s - BASE) * DOWN;
+  }
+
+  function satCopy(pct, isLogged) {
+    if (logged.size === 0) return 'Log your first dose to start the curve.';
+    if (pct >= 96) return 'Fully saturated. Daily dosing holds it here.';
+    if (pct >= 88) return 'Almost topped up. Keep the daily dose going.';
+    if (pct >= 75) return 'Filling steadily. Another couple of weeks to full.';
+    if (pct >= 66) return 'Building back up from baseline.';
+    return isLogged ? 'Near dietary baseline. Consistency is what moves this.' : 'Drifting back toward dietary baseline.';
+  }
+
+  var chartGeom = null;
+
+  function drawChart(series, dates, animate) {
+    var W = 720, H = 210, padL = 6, padR = 6, padT = 14, padB = 26;
+    var lo = 50, hi = 102;
+    var iw = W - padL - padR, ih = H - padT - padB;
+
+    function x(i) { return padL + (i / (series.length - 1)) * iw; }
+    function y(v) { return padT + (1 - (v - lo) / (hi - lo)) * ih; }
+    chartGeom = { x: x, y: y, W: W, H: H };
+
+    var line = '';
+    series.forEach(function (v, i) { line += (i === 0 ? 'M' : 'L') + x(i).toFixed(2) + ' ' + y(v).toFixed(2) + ' '; });
+    var area = line + 'L' + x(series.length - 1).toFixed(2) + ' ' + (padT + ih) + ' L' + padL + ' ' + (padT + ih) + ' Z';
+
+    var last = series[series.length - 1];
+    var svg =
+      '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Estimated creatine saturation over the last 90 days. Draggable to inspect any day.">' +
+        '<defs><linearGradient id="fadeFill" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#55D3C2" stop-opacity="0.26"/><stop offset="100%" stop-color="#55D3C2" stop-opacity="0"/>' +
+        '</linearGradient></defs>' +
+        '<line class="grid-line" x1="' + padL + '" y1="' + y(100) + '" x2="' + (W - padR) + '" y2="' + y(100) + '"/>' +
+        '<line class="base-line" x1="' + padL + '" y1="' + y(BASE) + '" x2="' + (W - padR) + '" y2="' + y(BASE) + '"/>' +
+        '<text x="' + padL + '" y="' + (y(100) - 7) + '">100% saturated</text>' +
+        '<text x="' + padL + '" y="' + (y(BASE) + 16) + '">' + BASE + '% diet only</text>' +
+        '<path d="' + area + '" fill="url(#fadeFill)"/>' +
+        '<path class="curve" id="satCurve" vector-effect="non-scaling-stroke" d="' + line.trim() + '"/>' +
+        '<line class="scrub-x" id="scrubLine" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ih) + '" style="opacity:0"/>' +
+        '<circle class="tip-halo" id="tipHalo" cx="' + x(series.length - 1) + '" cy="' + y(last) + '" r="9"/>' +
+        '<circle class="tip" id="tipDot" cx="' + x(series.length - 1) + '" cy="' + y(last) + '" r="4"/>' +
+      '</svg>';
+
+    el.chartHost.innerHTML = svg;
+
+    var path = document.getElementById('satCurve');
+    if (animate && !reduceMotion && path && path.getTotalLength) {
+      var len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(.3,.7,.3,1) .35s';
+      requestAnimationFrame(function () { path.style.strokeDashoffset = '0'; });
+    }
+
+    attachScrub(el.chartHost.querySelector('svg'), series, dates);
+  }
+
+  function attachScrub(svgEl, series, dates) {
+    if (!svgEl) return;
+    var dragging = false;
+    var tipHalo = document.getElementById('tipHalo');
+    var tipDot = document.getElementById('tipDot');
+    var scrubLine = document.getElementById('scrubLine');
+    var last = series.length - 1;
+
+    function moveTip(i) {
+      var xp = chartGeom.x(i), yp = chartGeom.y(series[i]);
+      tipHalo.setAttribute('cx', xp); tipHalo.setAttribute('cy', yp);
+      tipDot.setAttribute('cx', xp); tipDot.setAttribute('cy', yp);
+      scrubLine.setAttribute('x1', xp); scrubLine.setAttribute('x2', xp);
+      scrubLine.style.opacity = (i === last) ? '0' : '1';
+    }
+
+    function update(clientX) {
+      var rect = svgEl.getBoundingClientRect();
+      var t = (clientX - rect.left) / rect.width;
+      t = Math.max(0, Math.min(1, t));
+      var idx = Math.round(t * last);
+      moveTip(idx);
+      var dk = dates[idx];
+      var isToday = idx === last;
+      var d = new Date(dk + 'T00:00:00');
+      var pct = Math.round(series[idx]);
+      var dayDose = totalForDay(dk);
+      var dateLabel = isToday ? 'Today' : fmtDay(d);
+      var doseLabel = logged.has(dk) ? (' · ' + g(dayDose) + 'g') : ' · missed';
+      el.satVal.innerHTML = pct + '<span class="pct">%</span>';
+      el.satLabel.textContent = dateLabel + doseLabel;
+    }
+
+    function start(e) {
+      dragging = true;
+      try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+      update(e.clientX);
+    }
+    function move(e) { if (dragging) update(e.clientX); }
+    function end() {
+      if (!dragging) return;
+      dragging = false;
+      moveTip(last);
+      renderSaturationReadout(series);
+    }
+
+    svgEl.addEventListener('pointerdown', start);
+    svgEl.addEventListener('pointermove', move);
+    svgEl.addEventListener('pointerup', end);
+    svgEl.addEventListener('pointerleave', end);
+    svgEl.addEventListener('pointercancel', end);
+  }
+
+  function renderSaturationReadout(series) {
+    var current = Math.round(series[series.length - 1]);
+    var isLogged = logged.has(keyOf(today0()));
+    el.satVal.innerHTML = current + '<span class="pct">%</span>';
+    el.satLabel.textContent = satCopy(current, isLogged);
+  }
+
+  // ---- 90-day heatmap --------------------------------------------------
+  // 5 rows x 18 columns = 90 cells, oldest at top-left, today at bottom-right.
+  // Shade runs dark grey (nothing logged) up to white (logged); intensity
+  // within "logged" uses the day's total dose where it's known (the last 30
+  // days), and falls back to full white for older logged days whose exact
+  // amount wasn't fetched.
+  var HEATMAP_DAYS = 90;
+  // Six-step scale: index 0 is "nothing logged", 1–5 climb from a dim
+  // slate-grey up to full white as that day's dose gets bigger.
+  var SHADES = ['#171E2B', '#39435C', '#5B6786', '#8D97B4', '#C7CEE0', '#FFFFFF'];
+
+  function renderHeatmap(animate) {
+    var t = today0();
+    el.heatmap.innerHTML = '';
+    var any = false;
+
+    for (var i = HEATMAP_DAYS - 1; i >= 0; i--) {
+      var d = shift(t, -i);
+      var k = keyOf(d);
+      var isToday = i === 0;
+      var isLogged = logged.has(k);
+      var cell = document.createElement('div');
+      cell.className = 'hm-cell' + (animate ? '' : ' no-anim');
+      if (animate) cell.style.animationDelay = (0.02 * (HEATMAP_DAYS - 1 - i)) + 's';
+
+      if (isLogged) {
+        any = true;
+        var total = totalForDay(k);
+        // 1–5 keeps even a light dose visibly "on" against the grey floor,
+        // and gives distinct bands rather than one flat "logged" tone.
+        var intensity = Math.min(total / (DEFAULT_DOSE * 2), 1);
+        var level = values[k] ? Math.max(1, Math.round(intensity * 4) + 1) : 5;
+        cell.style.background = SHADES[level];
+        cell.title = fmtDay(d) + ' · ' + g(total) + 'g logged';
+      } else if (isToday) {
+        cell.classList.add('pending');
+        cell.title = 'Today · not logged yet';
+      } else {
+        cell.title = fmtDay(d) + ' · not logged';
+      }
+
+      // View-only: at this cell size (well under a comfortable tap target),
+      // editing lives in the always-visible month calendar below instead.
+      el.heatmap.appendChild(cell);
+    }
+
+    el.heatmapNote.textContent = any
+      ? 'Brighter squares mean a bigger dose that day.'
+      : 'Log a dose to start filling this in.';
+  }
+
+  // ---- month view ---------------------------------------------------------
+  var MONTH_BACK_LIMIT = 24; // how far the ‹ arrow can page back, regardless
+                              // of whether there's any logged data yet
+
+  function shiftMonth(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+  function sameMonth(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth(); }
+
+  function renderMonth() {
+    if (!viewMonth) viewMonth = new Date(today0().getFullYear(), today0().getMonth(), 1);
+    var today = today0();
+    var currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    var floorMonth = shiftMonth(currentMonth, -MONTH_BACK_LIMIT);
+
+    el.monthLabel.textContent = viewMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    el.monthNextBtn.disabled = sameMonth(viewMonth, currentMonth) || viewMonth > currentMonth;
+    el.monthPrevBtn.disabled = sameMonth(viewMonth, floorMonth) || viewMonth < floorMonth;
+
+    el.monthGrid.innerHTML = '';
+    var firstOfMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), 1);
+    var daysInMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 0).getDate();
+    var leading = (firstOfMonth.getDay() + 6) % 7; // Monday-first
+
+    for (var b = 0; b < leading; b++) {
+      var blank = document.createElement('div');
+      blank.className = 'mo-cell blank';
+      el.monthGrid.appendChild(blank);
+    }
+
+    function makeInteractive(cellEl, dateKey) {
+      cellEl.setAttribute('role', 'button');
+      cellEl.tabIndex = 0;
+      cellEl.addEventListener('click', function () { openDayModal(dateKey); });
+      cellEl.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDayModal(dateKey); }
+      });
+    }
+
+    for (var day = 1; day <= daysInMonth; day++) {
+      var d = new Date(viewMonth.getFullYear(), viewMonth.getMonth(), day);
+      var k = keyOf(d);
+      var isFuture = d > today;
+      var isToday = d.getTime() === today.getTime();
+      var isLogged = logged.has(k);
+
+      var cell = document.createElement('div');
+      cell.textContent = String(day);
+
+      if (isFuture) {
+        cell.className = 'mo-cell future';
+      } else if (isLogged) {
+        cell.className = 'mo-cell on';
+        cell.title = fmtDay(d) + ' · ' + g(totalForDay(k)) + 'g logged';
+        makeInteractive(cell, k);
+      } else if (isToday) {
+        cell.className = 'mo-cell pending';
+        cell.title = 'Today · not logged yet';
+        makeInteractive(cell, k);
+      } else {
+        cell.className = 'mo-cell';
+        cell.title = fmtDay(d) + ' · missed — tap to backfill';
+        makeInteractive(cell, k);
+      }
+
+      el.monthGrid.appendChild(cell);
+    }
+  }
+
+  // ---- tub -------------------------------------------------------------
+  function tubStats() {
+    if (!config.tubSize_g || !config.tubStartKey) return null;
+    var start = new Date(config.tubStartKey + 'T00:00:00');
+    var t = today0();
+    var elapsedDays = Math.max(1, Math.round((t - start) / 86400000) + 1);
+    // Values are only fetched up to TUB_FETCH_CAP_DAYS back (see loadAll), so
+    // consumption beyond that would silently fall back to a flat per-day
+    // guess in totalForDay. Cap the walk the same way and flag it instead.
+    var measuredDays = Math.min(elapsedDays, TUB_FETCH_CAP_DAYS);
+    var isEstimate = elapsedDays > TUB_FETCH_CAP_DAYS;
+    var consumed = 0, loggedDaysSeen = 0;
+    for (var i = 0; i < measuredDays; i++) {
+      var dk = keyOf(shift(start, i));
+      consumed += totalForDay(dk);
+      if (logged.has(dk)) loggedDaysSeen++;
+    }
+    var remaining = Math.max(config.tubSize_g - consumed, 0);
+    var fallbackRate = config.mode === 'loading' ? LOAD_TARGET : DEFAULT_DOSE;
+    // Rate is grams per *logged* day, not per calendar day — averaging over
+    // every elapsed day (including days you didn't dose) understates the
+    // real burn rate and pushes the reorder estimate later than it should be.
+    var rate = loggedDaysSeen > 0 ? consumed / loggedDaysSeen : fallbackRate;
+    var daysLeft = rate > 0 ? remaining / rate : null;
+    var pct = Math.max(0, Math.min(100, Math.round((remaining / config.tubSize_g) * 100)));
+    return { remaining: remaining, rate: rate, daysLeft: daysLeft, pct: pct, isEstimate: isEstimate, reorderDate: daysLeft != null ? shift(t, Math.round(daysLeft)) : null };
+  }
+
+  function renderTub() {
+    if (!config.tubSize_g || !config.tubStartKey) {
+      el.tubBody.innerHTML = '<div class="empty">Set a tub size in settings to track how much is left and when to reorder.</div>';
+      return;
+    }
+    var st = tubStats();
+    if (!st) { el.tubBody.innerHTML = '<div class="empty">—</div>'; return; }
+    var r = 40, C = 2 * Math.PI * r;
+    var offset = C * (1 - st.pct / 100);
+    var svg =
+      '<svg viewBox="0 0 92 92" class="tub-ring-svg">' +
+        '<circle cx="46" cy="46" r="' + r + '" class="ring-track"/>' +
+        '<circle cx="46" cy="46" r="' + r + '" class="ring-fill" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 46 46)"/>' +
+        '<text x="46" y="43" text-anchor="middle" class="ring-pct">' + st.pct + '%</text>' +
+        '<text x="46" y="57" text-anchor="middle" class="ring-sub">left</text>' +
+      '</svg>';
+    var reorderTxt = st.daysLeft == null ? '' : ('Reorder around ' + fmtDay(st.reorderDate) + ' at this pace.');
+    if (st.isEstimate) reorderTxt += (reorderTxt ? ' ' : '') + '(Estimated from the most recent ' + TUB_FETCH_CAP_DAYS + ' days.)';
+    el.tubBody.innerHTML =
+      '<div class="tub-row">' + svg +
+        '<div class="tub-figures">' +
+          '<div class="tub-fig"><div class="v">' + Math.round(st.remaining) + '<span class="s">g</span></div><div class="k">Remaining</div></div>' +
+          '<div class="tub-fig"><div class="v">' + (st.daysLeft == null ? '—' : Math.round(st.daysLeft)) + '<span class="s">d</span></div><div class="k">Est. left</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="heatmap-note">' + reorderTxt + '</div>';
+  }
+
+  // ---- count-up ----------------------------------------------------------
+  function countTo(node, target, ms, previous) {
+    if (reduceMotion || target === 0 || previous === target) { node.textContent = target; return; }
+    var start = performance.now();
+    function frame(now) {
+      var p = Math.min((now - start) / ms, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---- master render -------------------------------------------------------
+  function render(justLogged) {
+    var animateIn = !hasAnimatedIn; // only the very first render after load
+                                     // plays the chart draw-in / heatmap stagger
+    var t = today0(), tk = keyOf(t);
+    var rec = values[tk];
+    var doses = (rec && rec.doses) || [];
+    var total = doses.reduce(function (s, d) { return s + d.amount; }, 0);
+    var isLogged = logged.has(tk);
+
+    el.datestamp.textContent = fmtDay(t);
+    el.todayEyebrow.innerHTML = 'Today' + (config.mode === 'loading' ? ' <span class="tag">· Loading phase</span>' : '');
+
+    el.pip.className = 'pip ' + (isLogged ? 'on' : 'off');
+    el.todayLine.classList.toggle('pending', !isLogged);
+
+    var target = config.mode === 'loading' ? LOAD_TARGET : null;
+    if (isLogged && doses.length) {
+      var sub = doses.length > 1 ? doses.length + ' doses today' : 'Taken at ' + fmtTime(doses[0].timestamp);
+      if (target) sub += ' · ' + g(total) + ' of ' + target + 'g target';
+      el.todayText.innerHTML = g(total) + ' g<span class="sub">' + sub + '</span>';
+    } else if (isLogged) {
+      // Logged per the key list, but the exact record hasn't loaded (or failed
+      // to parse) yet — don't guess at a dose or timestamp we don't have.
+      el.todayText.innerHTML = 'Logged<span class="sub">Time unavailable</span>';
+    } else {
+      var hint = target ? ('Loading target: ' + target + 'g today') : 'One tap below records it.';
+      el.todayText.innerHTML = 'Not logged yet<span class="sub">' + hint + '</span>';
+    }
+
+    el.doseList.innerHTML = '';
+    doses.slice().sort(function (a, b) { return a.timestamp - b.timestamp; }).forEach(function (en) { el.doseList.appendChild(doseRow(tk, en)); });
+
+    el.logBtn.disabled = false;
+    el.logBtn.classList.toggle('secondary', isLogged);
+    el.logBtn.textContent = (isLogged ? '+ Add ' : 'Log ') + g(dose) + 'g dose';
+
+    // streak
+    var streak = currentStreak();
+    // A break resets which milestones are still "unclaimed" — otherwise once
+    // you've hit e.g. 28 days, rebuilding to 28 again after a break would
+    // never celebrate again, since lastMilestoneShown only ever ratcheted up.
+    if (config.lastMilestoneShown > streak) {
+      config.lastMilestoneShown = streak;
+      saveConfig();
+    }
+    countTo(el.streakNum, streak, 700, streakDisplayed);
+    streakDisplayed = streak;
+    el.streakNote.classList.remove('warn');
+    if (streak === 0) el.streakNote.textContent = isLogged ? '' : 'Log today to start a new streak.';
+    else if (!isLogged) { el.streakNote.textContent = 'Through yesterday. Log today to keep it going.'; el.streakNote.classList.add('warn'); }
+    else el.streakNote.textContent = 'Unbroken since ' + fmtDay(shift(t, -(streak - 1))) + '.';
+
+    // saturation
+    var sr = saturationSeries();
+    renderSaturationReadout(sr.series);
+    drawChart(sr.series, sr.dates, animateIn);
+
+    // numbers
+    // Consistency looks at the last 30 *completed* days (yesterday back),
+    // matching the streak logic's treatment of today as "not yet" rather
+    // than a miss — otherwise this could never read 100% before you've
+    // logged today.
+    var window30 = 0;
+    for (var j = 1; j <= 30; j++) if (logged.has(keyOf(shift(t, -j)))) window30++;
+    el.statConsistency.innerHTML = Math.round((window30 / 30) * 100) + '<span class="s">%</span>';
+    el.statBest.innerHTML = longestStreak() + '<span class="s">d</span>';
+    // Average dose is grams per day, not per individual dose entry — summing
+    // by day first means two 2.5g top-ups on one day count as a 5g day.
+    var dayTotals = Object.keys(values).map(function (k) { return totalForDay(k); });
+    if (dayTotals.length) el.statAvg.innerHTML = g(dayTotals.reduce(function (a, b) { return a + b; }, 0) / dayTotals.length) + '<span class="s">g</span>';
+    else el.statAvg.innerHTML = '—';
+    el.statTotal.innerHTML = logged.size + '<span class="s">d</span>';
+
+    renderHeatmap(animateIn);
+    renderTub();
+    renderSettings();
+    renderMonth();
+    hasAnimatedIn = true;
+  }
+
+  // ---- day modal ---------------------------------------------------------
+  function openDayModal(dateKey) {
+    el.sheetBackdrop.classList.remove('show');
+    modalState.dateKey = dateKey;
+    setModalDose(DEFAULT_DOSE);
+    var isToday = dateKey === keyOf(today0());
+    el.modalTime.value = isToday ? nowHHMM() : '12:00';
+    el.modalBackdrop.classList.add('show');
+
+    if (logged.has(dateKey) && !values[dateKey]) {
+      renderModal('loading');
+      if (!haveStorage()) { renderModal('error'); return; }
+      var readFailed = false;
+      window.storage.get(PREFIX + dateKey, SHARED)
+        .then(function (r) {
+          if (r && r.value) {
+            var rec = JSON.parse(r.value); // throws on malformed data -> caught below
+            if (!rec.doses) rec = { doses: [{ amount: rec.dose || DEFAULT_DOSE, timestamp: rec.timestamp || Date.now(), backfilled: false }] };
+            values[dateKey] = rec;
+          }
+        })
+        .catch(function (e) { console.error('Could not read ' + dateKey, e); readFailed = true; })
+        .then(function () { if (modalState.dateKey === dateKey) renderModal(readFailed ? 'error' : undefined); });
+    } else {
+      renderModal();
+    }
+  }
+  function closeDayModal() { el.modalBackdrop.classList.remove('show'); modalState.dateKey = null; }
+  function renderModal(state) {
+    var dk = modalState.dateKey;
+    if (!dk) return;
+    var isToday = dk === keyOf(today0());
+    var d = new Date(dk + 'T00:00:00');
+    el.modalTitle.textContent = isToday ? 'Today' : fmtDay(d);
+    el.modalList.innerHTML = '';
+    if (state === 'loading') {
+      var loadingEl = document.createElement('div'); loadingEl.className = 'empty'; loadingEl.textContent = 'Loading…';
+      el.modalList.appendChild(loadingEl);
+      return;
+    }
+    if (state === 'error') {
+      var errEl = document.createElement('div'); errEl.className = 'empty'; errEl.textContent = "Couldn't load this day's doses. Try reopening it.";
+      el.modalList.appendChild(errEl);
+      return;
+    }
+    var rec = values[dk];
+    var doses = (rec && rec.doses) || [];
+    if (!doses.length) {
+      var empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = 'No dose logged for this day yet.';
+      el.modalList.appendChild(empty);
+    } else {
+      doses.slice().sort(function (a, b) { return a.timestamp - b.timestamp; }).forEach(function (en) { el.modalList.appendChild(doseRow(dk, en)); });
+    }
+  }
+
+  // ---- settings sheet ------------------------------------------------------
+  function openSheet() { el.modalBackdrop.classList.remove('show'); el.sheetMsg.textContent = ''; renderSettings(); el.sheetBackdrop.classList.add('show'); }
+  function closeSheet() { el.sheetBackdrop.classList.remove('show'); }
+  function renderSettings() {
+    document.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mode') === config.mode); });
+    if (document.activeElement !== el.tubSizeInput) el.tubSizeInput.value = config.tubSize_g || '';
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { console.error('Copy fallback failed', e); return false; }
+  }
+
+  function exportData() {
+    if (!haveStorage()) return Promise.resolve({ ok: false, message: 'Storage unavailable — nothing to export.', text: null });
+    var dates = Array.from(logged);
+    if (!dates.length) return Promise.resolve({ ok: false, message: 'No entries yet to export.', text: null });
+    return mapLimit(dates, 8, function (dk) {
+      return window.storage.get(PREFIX + dk, SHARED)
+        .then(function (r) { return [dk, r && r.value ? JSON.parse(r.value) : null]; })
+        .catch(function (e) { console.error('Export: could not read ' + dk, e); return [dk, null]; });
+    }).then(function (pairs) {
+      var out = { exportedAt: new Date().toISOString(), config: config, days: {} };
+      var count = 0;
+      pairs.forEach(function (p) { if (p[1]) { out.days[p[0]] = p[1]; count++; } });
+      var text = JSON.stringify(out, null, 2);
+      return copyText(text).then(function (ok) {
+        return {
+          ok: ok,
+          text: text,
+          message: ok ? ('Copied ' + count + ' days as JSON.') : 'Could not copy automatically — select and copy the text below.'
+        };
+      });
+    }).catch(function (e) { console.error('Export failed', e); return { ok: false, message: 'Export failed.', text: null }; });
+  }
+
+  // ---- steppers ------------------------------------------------------------
+  function setDose(v) {
+    dose = Math.min(MAX, Math.max(MIN, Math.round(v / STEP) * STEP));
+    el.readout.innerHTML = g(dose) + '<span class="u">g</span>';
+    el.minus.disabled = dose <= MIN;
+    el.plus.disabled = dose >= MAX;
+    if (!el.logBtn.disabled) {
+      var isLogged = logged.has(keyOf(today0()));
+      el.logBtn.textContent = (isLogged ? '+ Add ' : 'Log ') + g(dose) + 'g dose';
+    }
+  }
+  function setModalDose(v) {
+    modalDose = Math.min(MAX, Math.max(MIN, Math.round(v / STEP) * STEP));
+    el.modalReadout.innerHTML = g(modalDose) + '<span class="u">g</span>';
+    el.modalMinus.disabled = modalDose <= MIN;
+    el.modalPlus.disabled = modalDose >= MAX;
+  }
+
+  // ---- wiring ------------------------------------------------------------
+  el.minus.addEventListener('click', function () { setDose(dose - STEP); });
+  el.plus.addEventListener('click', function () { setDose(dose + STEP); });
+  el.logBtn.addEventListener('click', function () { addDose(keyOf(today0()), dose, Date.now()); });
+
+  el.modalMinus.addEventListener('click', function () { setModalDose(modalDose - STEP); });
+  el.modalPlus.addEventListener('click', function () { setModalDose(modalDose + STEP); });
+  el.modalAddBtn.addEventListener('click', function () {
+    var dk = modalState.dateKey;
+    if (!dk) return;
+    var timeVal = el.modalTime.value || '12:00';
+    var ts = new Date(dk + 'T' + timeVal + ':00').getTime();
+    if (isNaN(ts)) ts = new Date(dk + 'T12:00:00').getTime();
+    addDose(dk, modalDose, ts);
+  });
+  el.modalCloseBtn.addEventListener('click', closeDayModal);
+  el.modalBackdrop.addEventListener('click', function (e) { if (e.target === el.modalBackdrop) closeDayModal(); });
+
+  el.gearBtn.addEventListener('click', openSheet);
+  el.closeSheetBtn.addEventListener('click', closeSheet);
+  el.sheetBackdrop.addEventListener('click', function (e) { if (e.target === el.sheetBackdrop) closeSheet(); });
+
+  el.monthPrevBtn.addEventListener('click', function () {
+    if (el.monthPrevBtn.disabled) return;
+    viewMonth = shiftMonth(viewMonth, -1);
+    renderMonth();
+  });
+  el.monthNextBtn.addEventListener('click', function () {
+    if (el.monthNextBtn.disabled) return;
+    viewMonth = shiftMonth(viewMonth, 1);
+    renderMonth();
+  });
+
+  document.querySelectorAll('.seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      config.mode = btn.getAttribute('data-mode');
+      saveConfig();
+      render(null);
+    });
+  });
+
+  el.tubSizeInput.addEventListener('change', function () {
+    var v = parseFloat(el.tubSizeInput.value);
+    config.tubSize_g = v > 0 ? v : null;
+    saveConfig();
+    loadAll();
+  });
+  el.tubStartBtn.addEventListener('click', function () {
+    if (!config.tubSize_g) { el.sheetMsg.textContent = 'Set a tub size first.'; return; }
+    config.tubStartKey = keyOf(today0());
+    saveConfig().then(function () { el.sheetMsg.textContent = 'New tub started today.'; loadAll(); });
+  });
+  el.exportBtn.addEventListener('click', function () {
+    el.sheetMsg.textContent = 'Preparing export…';
+    el.exportOutput.style.display = 'none';
+    exportData().then(function (result) {
+      el.sheetMsg.textContent = result.message;
+      if (!result.ok && result.text) {
+        el.exportOutput.value = result.text;
+        el.exportOutput.style.display = 'block';
+        el.exportOutput.focus();
+        el.exportOutput.select();
+      } else {
+        el.exportOutput.value = '';
+      }
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeDayModal(); closeSheet(); }
+  });
+
+  // Roll over cleanly if the app is left open past midnight.
+  var openedOn = keyOf(today0());
+  setInterval(function () {
+    var now = keyOf(today0());
+    if (now !== openedOn) { openedOn = now; if (storageLive) loadAll(); else render(null); }
+  }, 60000);
+
+  setDose(DEFAULT_DOSE);
+  setModalDose(DEFAULT_DOSE);
+  loadConfig().then(function () { return loadAll(); });
+})();
+</script>
